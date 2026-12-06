@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the AutoRisk-DPO paper."
+type: software
+title: "AutoRisk-DPO: From Hallucination Detection to Risk-Calibrated Mitigation"
+authors:
+  - family-names: Liu
+    given-names: Fan
+  - family-names: Zhou
+    given-names: Daojie
+  - family-names: Zhang
+    given-names: Chuanyi
+  - family-names: Xu
+    given-names: Yi
+  - family-names: Zheng
+    given-names: Yuhui
+url: "https://github.com/Crazcyu/AutoRisk-DPO"
+repository-code: "https://github.com/Crazcyu/AutoRisk-DPO"
+abstract: "Presentation repository for AutoRisk-DPO, accepted at AAAI 2027. The method uses detector-estimated hallucination risk for coarse-to-fine preference learning in large vision-language models. Implementation release is in preparation."
+keywords:
+  - vision-language models
+  - object hallucination
+  - direct preference optimization
+  - risk calibration
+preferred-citation:
+  type: conference-paper
+  title: "AutoRisk-DPO: From Hallucination Detection to Risk-Calibrated Mitigation"
+  authors:
+    - family-names: Liu
+      given-names: Fan
+    - family-names: Zhou
+      given-names: Daojie
+    - family-names: Zhang
+      given-names: Chuanyi
+    - family-names: Xu
+      given-names: Yi
+    - family-names: Zheng
+      given-names: Yuhui
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  year: 2027
+  url: "https://openreview.net/pdf?id=2iK94fCnoQ"
+  notes: "Accepted at AAAI 2027; proceedings metadata to be updated."
