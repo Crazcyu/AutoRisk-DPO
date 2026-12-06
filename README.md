@@ -21,7 +21,7 @@
 </div>
 
 > [!IMPORTANT]
-> This is the official project repository for AutoRisk-DPO. The current release contains the project presentation, paper-reported results, citation metadata, and an author-provided environment snapshot. **Implementation, training/evaluation scripts, preference data, and checkpoints are not yet available.** No release date is committed.
+> This is the official project repository for AutoRisk DPO. The current version includes project presentations, paper report results, citation metadata, and environment snapshots of llava-1.5-7B.We will open-source the full codebase and related supporting resources in the near future.
 
 ## Overview
 
