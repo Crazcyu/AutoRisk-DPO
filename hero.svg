@@ -1,64 +1,98 @@
-<svg viewBox="0 0 3000 960" xmlns="http://www.w3.org/2000/svg">
-  <!-- 渐变定义 -->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1800" height="540" viewBox="0 0 1800 540"
+     fill="none" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">AutoRisk-DPO · AAAI 2027</title>
+  <desc id="hero-desc">From Hallucination Detection to Risk-Calibrated Mitigation. Hallucination risk guides response preference learning and localized correction.</desc>
+
   <defs>
-    <linearGradient id="titleGradientLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#a78bfa" />
-      <stop offset="100%" stop-color="#2dd4bf" />
+    <linearGradient id="background" x1="0" y1="0" x2="1800" y2="540"
+                    gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172F"/>
+      <stop offset="1" stop-color="#192144"/>
     </linearGradient>
+    <linearGradient id="title-line" x1="72" y1="322" x2="752" y2="322"
+                    gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <clipPath id="canvas-clip">
+      <rect width="1800" height="540" rx="28"/>
+    </clipPath>
   </defs>
 
-  <!-- 主背景 -->
-  <rect width="3000" height="960" rx="32" fill="#12183b" />
+  <g clip-path="url(#canvas-clip)">
+    <rect width="1800" height="540" rx="28" fill="url(#background)"/>
 
-  <!-- 右侧装饰圆环 -->
-  <circle cx="2400" cy="200" r="300" fill="none" stroke="#2a3160" stroke-width="1.5" opacity="0.5" />
-  <circle cx="2400" cy="200" r="420" fill="none" stroke="#2a3160" stroke-width="1.5" opacity="0.3" />
+    <!-- Subtle background decoration. -->
+    <g stroke="#8796D2" stroke-width="1.4" opacity="0.12">
+      <circle cx="1670" cy="70" r="280"/>
+      <circle cx="1670" cy="70" r="220"/>
+      <circle cx="1670" cy="70" r="160"/>
+    </g>
+    <path d="M1080 478H1728" stroke="#7180B1" opacity="0.12"/>
 
-  <!-- 1. AAAI 2027 标签（已调整背景宽度，完整包含文字） -->
-  <rect x="80" y="100" width="340" height="68" rx="34" fill="#2d2d66" />
-  <text x="250" y="145" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="32" fill="#c5c5ff" text-anchor="middle" font-weight="500">AAAI 2027 · ACCEPTED</text>
+    <g font-family="Inter, Arial, Helvetica, sans-serif">
+      <!-- Wider badge with generous padding on both sides. -->
+      <rect x="72" y="56" width="310" height="46" rx="23"
+            fill="#2D2D60" stroke="#57528A" stroke-opacity="0.5"/>
+      <text x="227" y="85" text-anchor="middle"
+            font-size="19" font-weight="600" letter-spacing="1.2"
+            fill="#D8D2FF">AAAI 2027 · ACCEPTED</text>
 
-  <!-- 主标题 -->
-  <text x="80" y="320" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="140" font-weight="700" fill="#ffffff">AutoRisk-DPO</text>
+      <!-- Left column: title, single-line subtitle, and tagline. -->
+      <text x="68" y="221" font-size="108" font-weight="700"
+            letter-spacing="-3.5" fill="#FFFFFF">AutoRisk-DPO</text>
+      <text x="72" y="282" font-size="28" font-weight="400"
+            fill="#CDD6E9">From Hallucination Detection to Risk-Calibrated Mitigation</text>
+      <rect x="72" y="320" width="680" height="3" rx="1.5"
+            fill="url(#title-line)"/>
+      <text x="72" y="389" font-size="24"
+            fill="#9EAFCA">Detect risk. Learn preferences. Refine spans.</text>
 
-  <!-- 2. 副标题（已改为单行显示） -->
-  <text x="80" y="420" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="44" fill="#c9cddf" font-weight="400">From Hallucination Detection to Risk-Calibrated Mitigation</text>
+      <!-- Right column: aligned containers of equal width. -->
+      <text x="1080" y="96" font-size="18" font-weight="500"
+            letter-spacing="2.6" fill="#A7B6D3">COARSE-TO-FINE LEARNING</text>
 
-  <!-- 标题下渐变装饰线 -->
-  <rect x="80" y="460" width="520" height="4" rx="2" fill="url(#titleGradientLine)" />
+      <!-- Hallucination-risk container. -->
+      <rect x="1080" y="134" width="648" height="78" rx="18"
+            fill="#1E2550" stroke="#46517E" stroke-width="1.5"/>
+      <circle cx="1118" cy="173" r="11" fill="#B09BFF"/>
+      <text x="1150" y="183" font-size="28" font-weight="500"
+            fill="#F0EEFF">Hallucination risk</text>
 
-  <!-- 底部标语 -->
-  <text x="80" y="560" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="32" fill="#9aa0b8">Detect risk. Learn preferences. Refine spans.</text>
+      <!-- Connector to the grouped training stages. -->
+      <path d="M1404 220V258M1397 250L1404 258L1411 250"
+            stroke="#889AC1" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- 右侧流程区标题 -->
-  <text x="1700" y="180" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" letter-spacing="2" fill="#9aa0b8" text-transform="uppercase">Coarse-to-fine Learning</text>
+      <!-- One outer container encloses both stage cards. -->
+      <rect x="1080" y="272" width="648" height="142" rx="18"
+            fill="#1E2550" stroke="#46517E" stroke-width="1.5"/>
 
-  <!-- Hallucination risk 方框 -->
-  <rect x="1700" y="220" width="800" height="90" rx="16" fill="#1e2550" stroke="#3a4170" stroke-width="2" />
-  <circle cx="1760" cy="265" r="16" fill="#a78bfa" />
-  <text x="1800" y="275" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="36" fill="#ffffff">Hallucination risk</text>
+      <!-- Stage 01. -->
+      <rect x="1100" y="293" width="274" height="100" rx="13"
+            fill="#342B61" stroke="#7661B5" stroke-opacity="0.8"/>
+      <text x="1118" y="326" font-size="14" font-weight="600"
+            letter-spacing="1.6" fill="#C8B8FF">STAGE 01</text>
+      <text x="1118" y="363" font-size="23" font-weight="500"
+            fill="#F5F1FF">Response preference</text>
 
-  <!-- 向下箭头 -->
-  <line x1="2100" y1="310" x2="2100" y2="380" stroke="#6b7294" stroke-width="3" />
-  <polygon points="2100,400 2088,380 2112,380" fill="#6b7294" />
+      <!-- Stage-to-stage connector stays inside the outer container. -->
+      <path d="M1386 343H1422M1414 336L1422 343L1414 350"
+            stroke="#99AACE" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- 3. 新增：Stage 外层大方框（样式与 Hallucination risk 完全一致） -->
-  <rect x="1700" y="400" width="800" height="180" rx="16" fill="#1e2550" stroke="#3a4170" stroke-width="2" />
+      <!-- Stage 02. -->
+      <rect x="1434" y="293" width="274" height="100" rx="13"
+            fill="#154452" stroke="#349DA2" stroke-opacity="0.8"/>
+      <text x="1452" y="326" font-size="14" font-weight="600"
+            letter-spacing="1.6" fill="#83DDD4">STAGE 02</text>
+      <text x="1452" y="363" font-size="23" font-weight="500"
+            fill="#EBFFFB">Localized correction</text>
 
-  <!-- Stage 01 方框 -->
-  <rect x="1760" y="440" width="320" height="100" rx="12" fill="#3d2d66" />
-  <text x="1790" y="480" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#c5c5ff" text-transform="uppercase" font-weight="500">Stage 01</text>
-  <text x="1790" y="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="34" fill="#ffffff">Response preference</text>
-
-  <!-- 阶段间箭头 -->
-  <line x1="2080" y1="490" x2="2140" y2="490" stroke="#6b7294" stroke-width="3" />
-  <polygon points="2160,490 2140,478 2140,502" fill="#6b7294" />
-
-  <!-- Stage 02 方框 -->
-  <rect x="2180" y="440" width="280" height="100" rx="12" fill="#1e4a4a" />
-  <text x="2210" y="480" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="26" fill="#86efac" text-transform="uppercase" font-weight="500">Stage 02</text>
-  <text x="2210" y="520" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="34" fill="#ffffff">Localized correction</text>
-
-  <!-- 底部支持模型列表 -->
-  <text x="1700" y="680" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="30" fill="#9aa0b8">LLaVA-1.5 · Qwen3-VL · InternVL3.5</text>
+      <!-- Model list aligned with the flow containers. -->
+      <text x="1080" y="454" font-size="20"
+            fill="#9EAFCA">LLaVA-1.5 · Qwen3-VL · InternVL3.5</text>
+    </g>
+  </g>
 </svg>
