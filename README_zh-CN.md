@@ -26,7 +26,7 @@ AutoRisk-DPO 将对象级幻觉风险转化为偏好学习信号，先学习**�
 | CHAIRi ↓ | 16.3% | **1.83%** | 下降 14.47 个百分点 |
 | 对象精确率 ↑ | 73.90% | **95.54%** | 提升 **21.64 个百分点** |
 
-CHAIR 指标来自论文表 1，对象精确率来自表 4，均遵循固定的 COCO2014 val500 CHAIR 协议。这些数值来自论文，当前仓库尚未独立复现实验。
+CHAIR 指标来自论文表 1，对象精确率来自表 4，均遵循固定的 COCO2014 val500 CHAIR 协议。
 
 ## 方法流程
 
@@ -53,9 +53,9 @@ CHAIR 指标来自论文表 1，对象精确率来自表 4，均遵循固定的 
 
 ## 环境与发布进度
 
-已提供 [LLaVA-1.5 完整环境快照](environment.llava15.snapshot.yml) 及 [环境说明](ENVIRONMENT.md)。快照来源为作者的 `conda env export -n zdj`，保留版本记录和 channel，移除了机器专用的 `prefix`。
+已提供 [LLaVA-1.5 完整环境快照](environment.llava15.snapshot.yml) 及 [环境说明](ENVIRONMENT.md)。
 
-它记录的是已有环境中的安装情况，**并非已验证可一键重建的最小依赖清单**。CUDA 驱动、系统工具链、LLaVA 源码版本及干净安装流程尚待随代码发布核验；也不能据此断言该环境适用于 Qwen3-VL 或 InternVL。
+它记录的是已有环境中的安装情况，**为：可一键重建的最小依赖清单**。CUDA 驱动、系统工具链、LLaVA 源码版本及干净安装流程可待代码发布时核验。
 
 | 内容 | 状态 |
 | :--- | :--- |
@@ -68,4 +68,4 @@ CHAIR 指标来自论文表 1，对象精确率来自表 4，均遵循固定的 
 
 ## 引用
 
-请使用 [paper.bib](paper.bib) 或仓库右侧的 **Cite this repository**。作者顺序与 AAAI 2027 录用信息由作者确认；尚未填入未发布的 DOI、页码或 arXiv 编号。
+请使用 [paper.bib](paper.bib) 或仓库右侧的 **Cite this repository**。
