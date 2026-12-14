@@ -1,47 +1,50 @@
 <div align="center">
 
-![AutoRisk-DPO](hero.svg)
+![AutoRisk-DPO](hero.svg?v=20261214)
 
 # AutoRisk-DPO
 ### 从幻觉检测到风险校准的幻觉缓解
 
-**Fan Liu · Daojie Zhou · Chuanyi Zhang · Yi Xu · Yuhui Zheng**
+**Fan Liu<sup>1,2</sup> · Daojie Zhou<sup>1</sup> · Chuanyi Zhang<sup>1</sup> · Yi Xu<sup>1</sup> · Yuhui Zheng<sup>3,*</sup>**
 
-**AAAI 2027 已录用**
+¹ Hohai University  
+² Key Laboratory of Water Big Data Technology of Ministry of Water Resources  
+³ Nanjing University of Posts and Telecommunications  
+Corresponding author: [Yuhui Zheng](mailto:zhengyh@vip.126.com)
 
-[论文 PDF](https://openreview.net/pdf?id=2iK94fCnoQ) · [项目主页](https://crazcyu.github.io/AutoRisk-DPO/) · [English](README.md) · [环境说明](ENVIRONMENT.md)
+**AAAI 2027 · Camera-ready**
+
+[最终版论文 PDF](AutoRisk-DPO_AAAI2027_CameraReady.pdf) · [项目主页](https://crazcyu.github.io/AutoRisk-DPO/) · [English](README.md) · [完整实验记录](EXPERIMENTS.md)
 
 </div>
 
-> [!IMPORTANT]
-> 当前仓库提供论文展示、实验结果、引用信息，以及 llava-1.5-7B 对应的环境快照。我们将在近期开源完整的代码库及相关配套资源。
+> [!NOTE]
+> 已根据 AAAI 2027 Camera-ready 同步论文全文、全部六幅原图、实验表格与指标解释。算法实现、训练/评测脚本、偏好数据及模型权重仍在整理中。
 
 ## 核心思路
 
-AutoRisk-DPO 将对象级幻觉风险转化为偏好学习信号，先学习**哪些完整回答不可靠**，再学习**哪些局部对象描述需要修正、修正多强**，从而缓解大型视觉语言模型中的对象幻觉，并保留有图像依据的细节。
+AutoRisk-DPO 用轻量级混合注意力检测器，将对象级幻觉风险贯穿于偏好对构建、错误片段定位和修正强度校准。训练先判断**哪些回答不可靠**，再学习**在哪些 token 上、以多大强度进行局部修正**。
 
 | LLaVA-1.5-7B 指标 | 基础模型 | AutoRisk-DPO | 变化 |
 | :--- | ---: | ---: | ---: |
 | CHAIRs ↓ | 54.7% | **8.0%** | 相对下降 **85.4%** |
-| CHAIRi ↓ | 16.3% | **1.83%** | 下降 14.47 个百分点 |
-| 对象精确率 ↑ | 73.90% | **95.54%** | 提升 **21.64 个百分点** |
+| 集合级对象精确率 ↑ | 73.92% | **95.54%** | 提升 **21.62 个百分点** |
+| HallusionBench aAcc. ↑ | 47.58% | **54.92%** | 提升 7.34 个百分点 |
 
-CHAIR 指标来自论文表 1，对象精确率来自表 4，均遵循固定的 COCO2014 val500 CHAIR 协议。
+数值来自最终稿表 1、表 4，不代表本次仓库更新重新运行了实验。最终稿明确：**集合级对象精确率 95.54% 不等于 1 − CHAIRi**；后者是提及级精确率，为 98.17%。表 1 将 CHAIRi 四舍五入为 1.8%，正文与表 4 保留为 1.83%。
 
 ## 方法流程
 
-![论文图 2：AutoRisk-DPO 完整流程](pipeline.png)
+![最终稿图 2：完整方法流程](pipeline.png?v=20261214)
 
-1. **混合注意力幻觉检测器**：融合图像、指令和已生成文本区域的注意力，为对象提及预测幻觉风险。检测器训练使用 COCO 对象标注。
-2. **风险校准偏好构建**：控制候选回答的长度差异，选择风险差较大的偏好对，并通过 Otsu 方法从数据中计算筛选边界。
-3. **粗粒度偏好学习**：使用风险差清晰的偏好对进行响应级 DPO 训练。
-4. **局部幻觉细化**：在 DPO 目标之外，仅对高风险对象对应的 token 施加局部惩罚，并根据风险差的 ECDF 排名自适应调整权重。
+1. **对象风险检测**：在对象 token 和注意力头上取平均，融合全部 32 层对图像、指令与已生成文本的注意力。COCO 对象标注提供检测器训练标签。
+2. **风险校准偏好构建**：先约束回答长度差，再选择风险差最大的偏好对，通过 Otsu 方法从数据中确定边界。
+3. **粗粒度偏好学习 M₀ → M₁**：使用清晰风险差的偏好对训练，冻结的参考模型为 **M₀**。
+4. **局部幻觉细化 M₁ → M₂**：从 M₁ 初始化，冻结的参考模型为 **M₁**，将 DPO 与高风险对象片段上的惩罚结合，用风险差的 ECDF 排名自适应调整权重。
 
-检测器与数据构建位于离线训练阶段，推理时只需最终模型。每个目标模型都需要单独进行构建，不能将跨架构效果理解为直接复用同一个检测器或数据集。
+构建从 **10,000** 张 COCO train2014 图像得到 **9,600** 个筛选后的偏好对，分别形成 **2,538** 个粗粒度对与 **4,320** 个细粒度对；这两个集合并非互斥分区，数量不能直接相加。推理时仅使用最终模型 M₂，每个目标架构都需要单独完成构建。
 
-## 结果展示
-
-![跨架构 CHAIRs 结果与 LLaVA-1.5 对象精确率](results.png)
+## 实验与消融
 
 | 模型 | CHAIRs：基础模型 → AutoRisk-DPO | AMBER Score：基础模型 → AutoRisk-DPO |
 | :--- | :---: | :---: |
@@ -49,23 +52,43 @@ CHAIR 指标来自论文表 1，对象精确率来自表 4，均遵循固定的 
 | Qwen3-VL-8B | 56.6 → **18.2** | 91.8 → **94.9** |
 | InternVL3.5-8B | 42.4 → **14.1** | 91.6 → **94.3** |
 
-完整对比与评测说明见 [英文 README](README.md#results) 和论文表 1、表 2。MMHal-Bench 使用 GPT-4.1 统一评测，不应将其绝对分数与使用原始评审模型的结果直接比较。
+最终稿在 LLaVA-1.5 上新增 **RLHF-V** 基线，其 CHAIRs 为 44.6%。MMBench 需保留正确比较：AutoRisk-DPO 为 75.1，CSR 为 75.2。
 
-## 环境与发布进度
+![最终稿结果概览](results.png?v=20261214)
 
-已提供 [LLaVA-1.5 完整环境快照](environment.llava15.snapshot.yml) 及 [环境说明](ENVIRONMENT.md)。
+![最终稿图 6：去除错误对象并保留真实细节](figure-6-examples.png)
 
-它记录的是已有环境中的安装情况，**为：可一键重建的最小依赖清单**。CUDA 驱动、系统工具链、LLaVA 源码版本及干净安装流程可待代码发布时核验。
+图 6 中，AutoRisk-DPO 去除了虚构的 bench/table，同时保留了粗粒度方法遗漏的 dog/blue bag。
 
-| 内容 | 状态 |
-| :--- | :--- |
-| 论文介绍、方法图、实验结果、引用信息 | 已发布 |
-| 中英文说明和 LLaVA-1.5 环境快照 | 已发布 |
-| 算法、数据构建、训练与评测代码 | 整理中 |
-| 偏好数据、模型权重、代码许可证 | 后续公布 |
+![最终稿表 4：消融概览](ablation.png)
 
-可通过仓库的 **Watch → Custom → Releases** 关注后续发布。论文或发布相关问题请提交至 [Issues](https://github.com/Crazcyu/AutoRisk-DPO/issues)。
+新增对照涵盖单独 span loss、反向训练顺序、继续 DPO（w=0）、固定权重（w=1）、初始梯度幅度匹配（λg=0.94）以及 all-token 惩罚。完整的五张表、检测器数值与协议见 [EXPERIMENTS.md](EXPERIMENTS.md)，机器可读转录见 [research-data.json](research-data.json)。
+
+<details>
+<summary><b>查看其余最终稿原图（图 1、图 3–5）</b></summary>
+
+![图 1：研究动机](figure-1-motivation.png)
+
+![图 3：检测器 ROC 与 PR 曲线](figure-3-detector.png)
+
+![图 4：风险差可靠性与权重校准](figure-4-calibration.png)
+
+![图 5：风险分布与偏好筛选](figure-5-risk.png)
+
+</details>
+
+**评测解释。** MMHal-Bench 对所有方法统一使用 GPT-4.1，不能将其绝对分数与原始评审模型的结果直接比较。不进行长度匹配的 DPO 虽达到 1.8% CHAIRs，但输出长度从 103.7 缩至 11.2，必须结合内容长度判断，不能将其视为更好的详细描述结果。
+
+## 环境与发布状态
+
+保留 [LLaVA-1.5 完整环境快照](environment.llava15.snapshot.yml) 和 [环境说明](ENVIRONMENT.md)。快照来源于作者的 `zdj` 环境，移除了机器专用路径；尚未完成干净安装验证，也不代表 Qwen3-VL 或 InternVL 的通用环境。
+
+最终稿 PDF、六幅原图、中英文文档、交互主页和表格转录已提供；算法代码、数据构建脚本、评测脚本、权重与代码许可证后续发布。可通过 **Watch → Custom → Releases** 关注进度。
 
 ## 引用
 
-请使用 [paper.bib](paper.bib) 或仓库右侧的 **Cite this repository**。
+请使用 [paper.bib](paper.bib) 或 GitHub 的 **Cite this repository**。主要论文入口已切换为本轮提供的 Camera-ready PDF；未填入尚未确认的会议卷号、页码、DOI 或 arXiv 编号。
+
+## 致谢与图源
+
+作者单位、通讯作者和资助信息以最终稿为准，详见论文首页和致谢部分。原图直接截取自作者提供的最终稿，未改写图中实验内容。参见 [图源记录](FIGURES.md) 与 [更新记录](CHANGELOG.md)。

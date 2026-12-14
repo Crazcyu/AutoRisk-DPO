@@ -55,3 +55,7 @@ For these reasons, a one-command installation is not advertised in this presenta
 ## 中文说明
 
 本文件记录作者提供的 LLaVA-1.5 环境，而不是承诺可一键复现的安装教程。完整快照保留了原始版本与镜像 channel，仅移除机器专用路径。GPU/驱动/编译器信息、LLaVA 源码提交、注意力提取修改及干净安装验证仍需在代码发布时补充。请勿将此快照当作 Qwen3-VL 或 InternVL 的通用环境。
+
+## Camera-ready protocol update
+
+The camera-ready specifies frozen reference M₀ in the coarse stage and frozen reference M₁ in the fine stage. It also gives the 10,000-image construction set, 9,600 selected pairs, 2,538 coarse pairs, 4,320 fine pairs, and image-disjoint 8k/1k/1k detector split. See [EXPERIMENTS.md](EXPERIMENTS.md) for the complete reported settings. These manuscript additions do not change the supplied installed-package snapshot or establish a validated installation recipe.
