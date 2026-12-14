@@ -30,10 +30,10 @@ Large vision-language models can describe objects that are absent from an image.
 | LLaVA-1.5-7B highlight | Base model | AutoRisk-DPO | Change |
 | :--- | ---: | ---: | ---: |
 | CHAIRs ↓ | 54.7% | **8.0%** | **85.4% relative reduction** |
-| CHAIRi ↓ | 16.3% | **1.83%** | 14.47 percentage points lower |
-| Object precision ↑ | 73.90% | **95.54%** | **+21.64 percentage points** |
+| CHAIRi ↓ | 16.32% | **1.83%** | 14.49 percentage points lower |
+| Set-level object precision ↑ | 73.92% | **95.54%** | **+21.62 percentage points** |
 
-*CHAIR scores: paper Table 1. Object precision: Table 4 under the fixed COCO2014 val500 CHAIR protocol. These are paper-reported results, not new runs from this repository.*
+*CHAIRs: paper Table 1. Detailed CHAIRi and set-level object precision: Table 4 under the fixed COCO2014 val500 CHAIR protocol. Set-level precision follows PAS and differs from 1 − CHAIRi. These are paper-reported results, not new runs from this repository.*
 
 ## Method
 
@@ -58,14 +58,15 @@ The detector uses **COCO object annotations** for training labels. Automated pre
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | LLaVA-1.5 | 54.7 | 16.3 | 84.3 | 80.49 | 47.58 | 0.65 | 74.2 |
 | +RLHF | 45.3 | 14.0 | 85.7 | 81.43 | 48.65 | 0.61 | 74.1 |
+| +RLHF-V | 44.6 | 12.5 | 86.2 | 82.10 | 50.94 | 0.58 | 74.4 |
 | +CSR | 22.7 | 5.2 | 86.8 | 81.53 | 47.86 | 0.60 | **75.2** |
 | +VCD | 59.0 | 17.5 | 85.1 | 78.92 | 47.65 | 0.59 | 74.3 |
 | +POVID | 39.4 | 9.0 | 85.4 | 81.43 | 47.93 | 0.57 | 74.7 |
 | +V-DPO | 19.3 | 4.8 | 88.0 | 82.37 | 52.03 | 0.57 | 74.8 |
 | +HA-DPO | 45.9 | 14.4 | 84.8 | 82.21 | 49.12 | 0.58 | 74.5 |
-| **+AutoRisk-DPO** | **8.0** | **1.83** | **92.0** | **83.47** | **54.92** | **0.42** | 75.1 |
+| **+AutoRisk-DPO** | **8.0** | **1.8** | **92.0** | **83.47** | **54.92** | **0.42** | 75.1 |
 
-*Selected metrics from Table 1. ↓ lower is better; ↑ higher is better. MMHal-Bench uses GPT-4.1 as the judge for all methods in the paper; its absolute scores should not be compared directly with scores using the original judge.*
+*Selected metrics from camera-ready Table 1, including the added RLHF-V baseline. Table 1 rounds AutoRisk-DPO's CHAIRi to 1.8%; the main text and Table 4 report 1.83%. ↓ lower is better; ↑ higher is better. MMHal-Bench uses GPT-4.1 as the judge for all methods in the paper; its absolute scores should not be compared directly with scores using the original judge.*
 
 ### Generalization across architectures
 
@@ -87,7 +88,7 @@ The detector uses **COCO object annotations** for training labels. Automated pre
 | :--- | :--- |
 | Candidate generation | K = 3; temperature 0.8; top-p 0.9; up to 512 new tokens |
 | Coarse Preference Learning | DPO β = 0.3; learning rate 2 × 10⁻⁵; 2 epochs; LoRA rank 16 |
-| Frozen reference policy | Initial model M₀ |
+| Frozen reference policy | Coarse stage: initial model M₀; fine stage: coarse-trained model M₁ |
 | Localized Hallucination Refinement | Learning rate 2 × 10⁻⁶; 1 epoch |
 | High-risk mention boundary | Predicted hallucination probability ≥ 0.5 |
 | Length/risk-gap boundaries | Computed from each model's construction data using Otsu's rule |
