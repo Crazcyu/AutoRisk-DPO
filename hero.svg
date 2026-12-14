@@ -33,11 +33,11 @@
 
     <g font-family="Inter, Arial, Helvetica, sans-serif">
       <!-- Wider badge with generous padding on both sides. -->
-      <rect x="72" y="56" width="388" height="46" rx="23"
+      <rect x="72" y="56" width="310" height="46" rx="23"
             fill="#2D2D60" stroke="#57528A" stroke-opacity="0.5"/>
-      <text x="266" y="85" text-anchor="middle"
-            font-size="18" font-weight="600" letter-spacing="1.2"
-            fill="#D8D2FF">AAAI 2027 · CAMERA-READY</text>
+      <text x="227" y="85" text-anchor="middle"
+            font-size="19" font-weight="600" letter-spacing="1.2"
+            fill="#D8D2FF">AAAI 2027 · ACCEPTED</text>
 
       <!-- Left column: title, single-line subtitle, and tagline. -->
       <text x="68" y="221" font-size="108" font-weight="700"
@@ -74,9 +74,8 @@
             fill="#342B61" stroke="#7661B5" stroke-opacity="0.8"/>
       <text x="1118" y="326" font-size="14" font-weight="600"
             letter-spacing="1.6" fill="#C8B8FF">STAGE 01</text>
-      <text x="1118" y="354" font-size="23" font-weight="500"
+      <text x="1118" y="363" font-size="23" font-weight="500"
             fill="#F5F1FF">Response preference</text>
-      <text x="1118" y="380" font-size="13" fill="#AFA3D8">Frozen reference: M₀</text>
 
       <!-- Stage-to-stage connector stays inside the outer container. -->
       <path d="M1386 343H1422M1414 336L1422 343L1414 350"
@@ -88,9 +87,8 @@
             fill="#154452" stroke="#349DA2" stroke-opacity="0.8"/>
       <text x="1452" y="326" font-size="14" font-weight="600"
             letter-spacing="1.6" fill="#83DDD4">STAGE 02</text>
-      <text x="1452" y="354" font-size="23" font-weight="500"
+      <text x="1452" y="363" font-size="23" font-weight="500"
             fill="#EBFFFB">Localized correction</text>
-      <text x="1452" y="380" font-size="13" fill="#8BC7C5">Frozen reference: M₁</text>
 
       <!-- Model list aligned with the flow containers. -->
       <text x="1080" y="454" font-size="20"
