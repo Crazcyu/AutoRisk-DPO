@@ -64,7 +64,7 @@ The detector uses **COCO object annotations** for training labels. Automated pre
 | +POVID | 39.4 | 9.0 | 85.4 | 81.43 | 47.93 | 0.57 | 74.7 |
 | +V-DPO | 19.3 | 4.8 | 88.0 | 82.37 | 52.03 | 0.57 | 74.8 |
 | +HA-DPO | 45.9 | 14.4 | 84.8 | 82.21 | 49.12 | 0.58 | 74.5 |
-| <span style="white-space: nowrap; font-size: 0.82em; font-weight: bold;">+AutoRisk-DPO</span> | **8.0** | **1.8** | **92.0** | **83.47** | **54.92** | **0.42** | 75.1 |
+| <strong>+<small>AutoRisk&#8209;DPO</small></strong> | **8.0** | **1.8** | **92.0** | **83.47** | **54.92** | **0.42** | 75.1 |
 
 *Selected metrics from camera-ready Table 1, including the added RLHF-V baseline. Table 1 rounds AutoRisk-DPO's CHAIRi to 1.8%; the main text and Table 4 report 1.83%. ↓ lower is better; ↑ higher is better. MMHal-Bench uses GPT-4.1 as the judge for all methods in the paper; its absolute scores should not be compared directly with scores using the original judge.*
 
