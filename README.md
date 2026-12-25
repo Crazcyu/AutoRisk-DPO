@@ -2,7 +2,8 @@
 
 ![AutoRisk-DPO — risk-calibrated hallucination mitigation](hero.svg?v=20261206)
 
-# <img src="auto.png" width="40" alt="AutoRisk Logo" style="vertical-align: middle; margin-right: 12px;">AutoRisk-DPO
+<h1 align="center"><img src="auto.png" alt="AutoRisk Logo" height="32" align="absmiddle">&#8201;AutoRisk-DPO</h1>
+
 ### From Hallucination Detection to Risk-Calibrated Mitigation
 
 **Fan Liu · Daojie Zhou · Chuanyi Zhang · Yi Xu · Yuhui Zheng**
