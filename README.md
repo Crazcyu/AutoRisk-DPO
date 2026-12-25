@@ -1,8 +1,8 @@
-<div align="center">
+<<div align="center">
 
 ![AutoRisk-DPO — risk-calibrated hallucination mitigation](hero.svg?v=20261206)
 
-<h1 align="center"><img src="auto.png" alt="AutoRisk Logo" height="50"  align="absmiddle">&#8201;AutoRisk-DPO</h1>
+<h1 align="center"><sup><img src="auto.png" alt="AutoRisk Logo" height="50" align="middle"></sup>&#8201;AutoRisk-DPO</h1>
 
 ### From Hallucination Detection to Risk-Calibrated Mitigation
 
